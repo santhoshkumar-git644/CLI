@@ -1,0 +1,60 @@
+# DevSearch AI — Python gitignore
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+
+# Ruff / linting cache
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# DevSearch index files (user data — not committed)
+*.devsearch.db
+*.devsearch.db-wal
+*.devsearch.db-shm
+~/.devsearch/
+
+# Secrets
+.env
+.env.local
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Benchmark results (keep structure, not data)
+benchmarks/results/*.json
+!benchmarks/results/README.md
+
+# Logs
+*.log
+logs/
