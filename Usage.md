@@ -52,6 +52,16 @@ devsearch ask "How does the user authentication flow work?"
 
 **Important:** To use the `ask` command, you must configure the AI Provider (see Configuration below) to point to Ollama. The default provider (`local`) currently acts as a safety guardrail and does not natively support generative Q&A out of the box.
 
+### 4. Code Explanation
+
+The `explain` command uses the local LLM to concisely explain the functionality of a specific file.
+
+**Explain a file:**
+```bash
+devsearch explain src/auth.py
+```
+*(Requires Ollama to be configured as the AI Provider)*
+
 ### 4. Configuration
 
 You can manage your DevSearch configuration directly from the CLI or by manually editing `~/.devsearch/config.toml`.

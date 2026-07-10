@@ -56,7 +56,12 @@ Ask a question about your code:
 devsearch ask "How is login handled in this project?"
 ```
 
-*(Note: You must have Ollama running locally and the configuration set to `ai_provider = 'ollama'` for Q&A to work).*
+Explain a specific file:
+```bash
+devsearch explain src/auth.py
+```
+
+*(Note: You must have Ollama running locally and the configuration set to `ai_provider = 'ollama'` for Q&A and explanation features to work).*
 
 ## Documentation
 For detailed commands and configuration, please see [Usage.md](Usage.md).

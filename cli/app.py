@@ -3,7 +3,7 @@ Main CLI App — composes all Typer command groups.
 """
 import typer
 
-from cli.commands import ask, config_cmd, index, search, serve, watch
+from cli.commands import ask, config_cmd, index, search, serve, watch, explain
 
 # The main Typer application
 app = typer.Typer(
@@ -21,5 +21,6 @@ app.add_typer(watch.app, name="watch")
 # Add the search and ask commands directly to the root
 app.command(name="search")(search.search)
 app.command(name="ask")(ask.ask)
+app.command(name="explain")(explain.explain)
 
 
