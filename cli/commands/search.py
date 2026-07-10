@@ -23,6 +23,7 @@ def search(
     query: Annotated[str, typer.Argument(help="Search query")],
     query_type: Annotated[str, typer.Option("--type", "-t", help="Search type: content, filename, regex, phrase")] = "content",
     ext: Annotated[list[str], typer.Option("--ext", "-e", help="Filter by extension (e.g. .py)")] = [],
+    symbol_type: Annotated[str, typer.Option("--symbol-type", "-s", help="Filter by AST symbol kind (e.g., function, class)")] = None,
     limit: Annotated[int, typer.Option("--limit", "-l", help="Max results")] = 50,
 ):
     """Execute a search."""
@@ -63,8 +64,8 @@ def search(
     )
 
     filters = None
-    if ext:
-        filters = SearchFilters(extensions=ext)
+    if ext or symbol_type:
+        filters = SearchFilters(extensions=ext or None, symbol_type=symbol_type)
 
     results = service.execute_search(
         query=query,

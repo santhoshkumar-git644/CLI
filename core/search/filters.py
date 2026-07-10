@@ -29,6 +29,9 @@ class SearchFilters(BaseModel):
     path_excludes: str | None = Field(
         default=None, description="Substring that must NOT appear in the path."
     )
+    symbol_type: str | None = Field(
+        default=None, description="AST symbol kind (e.g. 'function', 'class')."
+    )
 
     def to_sql_where(self) -> tuple[str, tuple[Any, ...]]:
         """Generate a safe SQLite WHERE clause and parameter tuple.
@@ -61,6 +64,10 @@ class SearchFilters(BaseModel):
         if self.path_excludes:
             clauses.append("absolute_path NOT LIKE ?")
             params.append(f"%{self.path_excludes}%")
+
+        if self.symbol_type:
+            clauses.append("id IN (SELECT file_id FROM symbols WHERE kind = ?)")
+            params.append(self.symbol_type)
 
         if not clauses:
             return "1=1", ()
