@@ -6,9 +6,6 @@ from __future__ import annotations
 import logging
 from typing import Any, Protocol
 
-import chromadb
-from chromadb.config import Settings
-
 log = logging.getLogger(__name__)
 
 
@@ -55,6 +52,14 @@ class ChromaVectorStore:
     """Vector store implementation using ChromaDB."""
 
     def __init__(self, persist_directory: str, collection_name: str = "devsearch") -> None:
+        try:
+            import chromadb
+            from chromadb.config import Settings
+        except ImportError:
+            raise RuntimeError(
+                "chromadb is required for ChromaVectorStore. "
+                "Install with: pip install devsearch[semantic]"
+            )
         self.client = chromadb.PersistentClient(
             path=persist_directory,
             settings=Settings(anonymized_telemetry=False),

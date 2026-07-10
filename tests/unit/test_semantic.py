@@ -7,7 +7,12 @@ from core.semantic.vector_store import ChromaVectorStore
 
 
 def test_chroma_vector_store(tmp_path):
-    store = ChromaVectorStore(str(tmp_path / "chroma"), "test_coll")
+    try:
+        store = ChromaVectorStore(str(tmp_path / "chroma"), "test_coll")
+    except RuntimeError as e:
+        if "chromadb is required" in str(e):
+            pytest.skip("chromadb not installed")
+        raise
 
     chunks = ["def foo(): pass", "class Bar: pass"]
     embeddings = [[0.1, 0.2, 0.3], [0.4, 0.5, 0.6]]
